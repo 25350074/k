@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💗</title>
+
+    <style>
+       
+          body{
+    margin: 0;
+    height: 100vh;
+    background: #0f0f1a;
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    opacity: 0;
+    transition: opacity 1s;
+}
+
+        #mesaj-kutusu{
+            position: absolute;
+            top:50%;
+            left:50%;
+            transform: translate(-50%,-50%);
+            text-align:center;
+            color:white;
+            font-size:2.5rem;
+            font-weight: bold;
+            text-shadow:0 0 20px rgba(255,77,166,0.8);
+            z-index:10;
+            width:80%;
+
+
+        }
+        .heart-outline{
+    position: absolute;
+    font-size: 100px;
+    color: transparent;
+    -webkit-text-stroke: 2px pink; /* içi boş pembe */
+    opacity: 0.5;
+    animation: floatup 9s linear infinite;
+    z-index: 1;
+}
+
+        .fade-in-out{
+            animation: fadeInout 4s forwards;
+
+        }
+        @keyframes fadeInout{
+            0% {opacity: 0; transform: translate(-50%,-40%);}
+            20%{ opacity: 1; transform: translate(-50%,-50%);}
+            80%{ opacity: 1; transform: translate(-50%,-50%);}
+            100%{ opacity: 0; transform: translate(-50%,-60%);}
+
+
+            
+        }
+        .heart-small{
+            position: absolute;
+            font-size: 60px;
+            color: pink;
+            opacity: 0.6;
+            animation: floatup 12s linear infinite;z-index: 1;
+
+        }
+        #btn{
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+    
+            height: 70px;
+            background: #ff4da6;
+            border: none;
+            font-size: 30px;
+        color: white;
+    cursor: pointer;
+z-index: 100;
+clip-path: polygon(
+    50% 15%,
+    90% 35%,
+    75% 75%,
+    50% 90%,
+    25% 75%,
+    10% 35%,
+    
+
+    
+
+
+);       }
+@keyframes floatup{
+    0%{
+        bottom: -120px;
+        opacity: 0;
+    }
+    20%{
+        opacity: 1;
+    }
+    100%{
+        bottom: 110vh;
+        opacity: 0;
+    }
+}
+
+
+
+    </style>
+</head>
+<body>
+    <audio id=muzik loop>
+        <source src="Tan-Tasci-Yok-Baska-Hayalim-38 (1).mp3" type="audio/mpeg">
+    </audio>
+     <div id="mesaj-kutusu"></div>
+     <button id="btn" onclick="muzikbaslat()">💗</button>
+     <script>
+        function muzikbaslat(){
+            document.getElementById("muzik").play();
+            document.getElementById("btn").style.display="none";
+            yazilariGoster();
+        }
+        let girilen = prompt("İlk Konuşma Tarihimiz:");
+// Burayı tamamen küçük harf ve boşlukları temizleyecek şekilde ayarlıyoruz:
+           let dogru = "6 kasım 2025"; 
+
+if (girilen && girilen.toLowerCase() === dogru) {
+document.body.style.opacity = "1";
+     setInterval(kucukkalp, 700);
+    setInterval(buyukkalp, 2000);
+} else {
+    alert("YANLIŞŞŞ");
+}
+       
+        const mesajlar =["Senii Çok Seviyorum Aşkımm <3" ];
+        const kutu =document.getElementById("mesaj-kutusu");
+        function yazilariGoster(){
+            let i= 0;
+            function sonrakiMesaj(){
+                if (i< mesajlar.length){
+                    kutu.innerText= mesajlar[i];
+                    kutu.classList.remove("fade-in-out");
+                    void kutu.offsetWidth;
+                kutu.classList.add("fade-in-out");i++;
+            setTimeout(sonrakiMesaj,2000);
+                        }
+            } sonrakiMesaj();
+        }
+       function kucukkalp(){
+        let k =document.createElement("div");
+        k.className="heart-small";
+        k.innerText="❤";
+        k.style.left=Math.random()*100+"vw";
+        k.style.bottom = "-100px";
+
+       
+        document.body.appendChild(k);
+        setTimeout(()=>k.remove(),10000);
+
+       }
+       function buyukkalp(){
+        let k=document.createElement("div");
+        k.className="heart-outline";
+        k.innerText="❤";
+        k.style.left=Math.random()*100+"vw";
+    k.style.bottom = "-100px";
+
+        document.body.appendChild(k);
+        setTimeout(()=>k.remove(),9000);
+
+
+       }
+     setTimeout(() => {
+    setInterval(kucukkalp, 700);
+    setInterval(buyukkalp, 2000);
+}, 300);
+
+    
+     </script>
+</body>
+</html>
